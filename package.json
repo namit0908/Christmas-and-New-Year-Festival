@@ -1,0 +1,6 @@
+{
+  "name": "christmas-greeting",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "python3 -m http.server 8200", "test": "node test.mjs" }
+}
