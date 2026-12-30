@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="theme-color" content="#06091f">
+<meta name="description" content="A midnight Times Square Ball Drop greeting: Happy New Year 2027.">
+<meta property="og:title" content="Happy New Year 2027 ✨">
+<meta property="og:description" content="Someone sent you a midnight Times Square countdown. Tap to drop the ball.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #06091f; overflow: hidden; color: #fff;
+    font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z' fill='%23ffe699' stroke='%23ffffff' stroke-width='0.8'/%3E%3C/svg%3E") 12 12, auto; }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+  canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .fade { transition: opacity .75s ease, visibility 0s; }
+  .hidden { opacity: 0 !important; pointer-events: none; visibility: hidden; transition: opacity .75s ease, visibility 0s .75s; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  #start { position: fixed; inset: 0; border: 0; padding: 24px; display: grid; place-content: center; gap: 14px;
+    text-align: center; background: radial-gradient(ellipse at 50% 38%, rgba(44, 52, 118, .38), rgba(4, 6, 20, .95) 72%); }
+  #start h1 { margin: 0; font: 600 clamp(34px, 8.5vw, 62px)/1.04 'Cormorant Garamond', Georgia, serif; letter-spacing: .3px; }
+  #start p { margin: 0; opacity: .74; font-size: 15px; }
+  #start .go { margin: 18px auto 0; padding: 14px 30px; border-radius: 999px; background: #f4c86a; color: #241604;
+    font-weight: 500; box-shadow: 0 0 42px rgba(244, 200, 106, .48); animation: breathe 2.4s ease-in-out infinite; }
+
+  #hint { position: fixed; left: 0; top: 0; border: 0; background: none; padding: 0; transform: translate(-50%, -50%);
+    display: grid; justify-items: center; gap: 10px; }
+  #hint .label { position: relative; overflow: hidden; display: flex; align-items: center; gap: 8px; padding: 9px 16px;
+    border-radius: 999px; background: #f4c86a; color: #241604; font-weight: 500; font-size: 15px;
+    box-shadow: 0 0 30px rgba(244, 200, 106, .55); }
+  #hint .label::before, #hint .label::after { content: ''; position: absolute; left: 0; bottom: 0; height: 5px; }
+  #hint .label::before { right: 0; background: rgba(36, 22, 4, .18); }
+  #hint .label::after { width: calc(var(--p, 0) * 100%); background: rgba(36, 22, 4, .82); }
+  #hint .ring { width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255, 240, 200, .92);
+    box-shadow: 0 0 26px rgba(255, 224, 150, .65), inset 0 0 18px rgba(255, 224, 150, .35); animation: pulse 1.5s ease-out infinite; }
+
+  #mute { position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .09); display: grid; place-items: center;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+  .pillbtn { border: 0; padding: 13px 28px; border-radius: 999px; background: #f4c86a; color: #241604; font-weight: 500; font-size: 16px;
+    box-shadow: 0 0 34px rgba(244, 200, 106, .5); }
+  .linkbtn { border: 0; background: none; padding: 6px 4px; opacity: .88; text-decoration: underline; text-underline-offset: 4px; font-size: 15px; color: #fff; }
+
+  #end, #shareBar { position: fixed; left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 10px; padding: 0 16px; }
+  #shareBar .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+  #send { position: fixed; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; padding: 24px;
+    background: linear-gradient(rgba(4, 6, 20, .35), rgba(4, 6, 20, .94) 55%); z-index: 20; }
+  #send label { opacity: .85; font-size: 13px; letter-spacing: .04em; margin-top: 4px; }
+  #send label small { opacity: .6; font-weight: 400; }
+  #send input { width: min(82vw, 360px); background: none; border: 0; border-bottom: 2px solid #f4c86a; color: #ffe7ad; text-align: center;
+    font: 600 32px 'Cormorant Garamond', Georgia, serif; padding: 5px; border-radius: 0; }
+  #send input.opt { font: 500 17px 'Inter', system-ui, sans-serif; border-bottom: 1.5px solid rgba(244, 200, 106, .55); padding: 7px; color: #fff3d1; }
+  .tel-row { display: flex; align-items: flex-end; justify-content: center; gap: 10px; width: min(82vw, 360px); margin: 0 auto; }
+  #cc { flex: 0 0 auto; width: 104px; background: transparent; border: 0; border-bottom: 1.5px solid rgba(244, 200, 106, .55);
+    color: #fff3d1; font: 500 15px 'Inter', system-ui, sans-serif; padding: 8px 2px; border-radius: 0; }
+  #cc option { background: #0c1430; color: #fff; }
+  #cc:focus-visible { outline: 0; border-bottom-color: #fff; }
+  #send .tel-row input { width: auto; flex: 1 1 auto; min-width: 0; text-align: left; }
+  #send input:focus-visible { outline: 0; border-bottom-color: #fff; box-shadow: 0 8px 18px -10px rgba(244, 200, 106, .9); }
+  #send input::placeholder { color: rgba(255, 231, 173, .35); }
+  /* Keep browser autofill transparent with gold text instead of a white/blue box */
+  #send input:-webkit-autofill,
+  #send input:-webkit-autofill:hover,
+  #send input:-webkit-autofill:focus,
+  #send input:-webkit-autofill:active {
+    -webkit-text-fill-color: #ffe7ad !important;
+    caret-color: #ffe7ad;
+    -webkit-box-shadow: 0 0 0 1000px rgba(8, 12, 34, 0) inset !important;
+    box-shadow: 0 0 0 1000px rgba(8, 12, 34, 0) inset !important;
+    transition: background-color 99999s ease-in-out 0s;
+  }
+  #send input.opt:-webkit-autofill { -webkit-text-fill-color: #fff3d1 !important; }
+  #sig { position: fixed; left: 50%; top: 53%; transform: translateX(-50%);
+    text-align: center; pointer-events: none; background: none; border: 0; padding: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif; color: #ffeab3;
+    text-shadow: 0 0 22px rgba(244, 200, 106, .75), 0 0 8px rgba(255, 224, 150, .55), 0 2px 10px rgba(4, 7, 22, .95), 0 0 18px rgba(4, 7, 22, .95);
+    line-height: 1.3; max-width: 92vw; z-index: 12; }
+  #sig .co { font: 600 clamp(22px, 3.2vw, 32px) 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; }
+  #sig .contact { font: 600 clamp(15px, 2.2vw, 21px) 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; opacity: .96; white-space: nowrap; }
+  #sig .sep { opacity: .8; margin-right: 6px; }
+  #sig a { color: #ffeab3; text-decoration: none; pointer-events: auto; }
+  #sig a:hover { color: #fff; text-decoration: underline; }
+  @media (max-width: 600px) {
+    #sig { top: 50%; }
+    #sig .contact { white-space: normal; }
+    #send { gap: 7px; padding: 16px; }
+    #send input { font-size: 26px; }
+    #send input.opt { font-size: 16px; padding: 5px; }
+    #shareBar .row { gap: 2px 10px; }
+    .linkbtn { font-size: 14px; }
+  }
+  #err { min-height: 1.2em; margin: 0; color: #ff9a9a; font-size: 14px; }
+  #toast { position: fixed; left: 50%; top: 72px; transform: translateX(-50%); padding: 10px 16px; border-radius: 12px; font-size: 14px;
+    background: rgba(18, 22, 48, .94); border: 1px solid rgba(255, 255, 255, .18); text-align: center; max-width: 82vw; }
+
+  #count { position: fixed; left: 50%; top: 34%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;
+    text-shadow: 0 0 40px rgba(244, 200, 106, .75); }
+  #count small { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .9; margin-bottom: 4px; }
+  #count b { display: block; font: 700 clamp(104px, 30vw, 210px)/1 'Cormorant Garamond', Georgia, serif; color: #ffe9b3; }
+  #count.pop b { animation: cpop .95s ease-out both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #start .go, #hint .ring, #count.pop b { animation: none; }
+    .fade, .hidden { transition-duration: 0s !important; }
+  }
+  @keyframes cpop { 0% { transform: scale(.48); opacity: 0; } 22% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(.88); opacity: .12; } }
+  @keyframes breathe { 50% { transform: scale(1.04); box-shadow: 0 0 60px rgba(244, 200, 106, .62); } }
+  @keyframes pulse { 0% { transform: scale(.84); opacity: 1; } 100% { transform: scale(1.36); opacity: .18; } }
+</style>
+</head>
+<body>
+<button id="start" class="fade" aria-label="Tap to begin">
+  <p id="sentBy">Someone sent you a midnight countdown</p>
+  <h1>Times Square<br>New Year’s Eve 2027</h1>
+  <span class="go">Tap to begin</span>
+  <p>Best with sound on 🔊</p>
+</button>
+<button id="hint" class="fade hidden" aria-label="Tap to drop the ball">
+  <span class="label">👆 Tap to drop</span>
+  <span class="ring"></span>
+</button>
+<button id="mute" class="fade hidden" aria-label="Turn sound off" aria-pressed="false"></button>
+<div id="count" class="fade hidden" aria-live="polite"><small>Midnight in</small><b></b></div>
+<div id="sig" class="fade hidden" aria-live="polite">
+  <div class="co"></div>
+  <div class="contact"></div>
+</div>
+<div id="end" class="fade hidden">
+  <button id="cta" class="pillbtn">Add your details &amp; share</button>
+  <button id="again" class="linkbtn">Watch again</button>
+</div>
+<form id="send" class="fade hidden" novalidate>
+  <label for="name">Your name</label>
+  <input id="name" maxlength="30" autocomplete="given-name" placeholder="Your name" enterkeyhint="next">
+  <label for="company">Company name <small>(optional)</small></label>
+  <input id="company" class="opt" maxlength="40" autocomplete="organization" placeholder="e.g. Acme Inc." enterkeyhint="next">
+  <label for="phone">Contact number <small>(optional)</small></label>
+  <div class="tel-row">
+    <select id="cc" aria-label="Country code">
+      <option value="+1">🇺🇸 +1</option>
+      <option value="+91">🇮🇳 +91</option>
+      <option value="+44">🇬🇧 +44</option>
+      <option value="+61">🇦🇺 +61</option>
+      <option value="+971">🇦🇪 +971</option>
+      <option value="+65">🇸🇬 +65</option>
+      <option value="+49">🇩🇪 +49</option>
+      <option value="+33">🇫🇷 +33</option>
+      <option value="+81">🇯🇵 +81</option>
+      <option value="+52">🇲🇽 +52</option>
+    </select>
+    <input id="phone" class="opt" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="555 123 4567" enterkeyhint="next">
+  </div>
+  <label for="email">Email <small>(optional)</small></label>
+  <input id="email" class="opt" type="email" maxlength="80" autocomplete="email" placeholder="you@example.com" enterkeyhint="done">
+  <p id="err" role="alert"></p>
+  <button class="pillbtn" type="submit">Continue</button>
+</form>
+<div id="shareBar" class="fade hidden">
+  <button id="share" class="pillbtn">Share</button>
+  <div class="row">
+    <button id="copy" class="linkbtn">Copy link</button>
+    <a id="wa" class="linkbtn" target="_blank" rel="noopener">WhatsApp</a>
+    <button id="edit" class="linkbtn">Edit details</button>
+    <button id="again2" class="linkbtn">Watch again</button>
+  </div>
+</div>
+<div id="toast" class="fade hidden" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center">Happy New Year 2027! Please turn on JavaScript to see the Times Square Ball Drop.</p></noscript>
+<script>
+// Fallback if Three.js CDN fails or WebGL is unavailable
+window.__fail = () => {
+  const s = document.getElementById('start'); s.onclick = null;
+  s.innerHTML = '<h1>Happy New Year<br>2027</h1><p>The animation could not load. Check your connection and refresh to try again.</p>';
+};
+setTimeout(() => window.__ready || window.__fail(), 10000);
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const $ = (id) => document.getElementById(id);
+const V3 = THREE.Vector3;
+const show = (el, on) => el.classList.toggle('hidden', !on);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+// ---------- Renderer, scene, camera ----------
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (e) { window.__fail(); throw e; }
+const IS_MOBILE = innerWidth < 768;
+const MAX_PR = IS_MOBILE ? 1.5 : Math.min(devicePixelRatio, 1.75);
+renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PR));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = !IS_MOBILE;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const SKY = 0x0c1b4a;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(SKY);
+scene.fog = new THREE.FogExp2(0x0b1742, 0.0145);
+
+// Deep twilight-blue sky dome (Times Square evening sky gradient)
+{
+  const skyCanvas = document.createElement('canvas'); skyCanvas.width = 4; skyCanvas.height = 256;
+  const g = skyCanvas.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0.0, '#04081d');
+  grad.addColorStop(0.45, '#0b1947');
+  grad.addColorStop(0.72, '#1d3c7c');
+  grad.addColorStop(1.0, '#294885');
+  g.fillStyle = grad; g.fillRect(0, 0, 4, 256);
+  const skyTex = new THREE.CanvasTexture(skyCanvas);
+  skyTex.colorSpace = THREE.SRGBColorSpace;
+  scene.add(new THREE.Mesh(
+    new THREE.SphereGeometry(180, 24, 16),
+    new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+  ));
+}
+
+const getFov = () => (innerWidth / innerHeight < 0.85 ? 66 : innerWidth / innerHeight < 1.1 ? 58 : 54);
+const camera = new THREE.PerspectiveCamera(getFov(), innerWidth / innerHeight, 0.1, 400);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), IS_MOBILE ? 0.58 : 0.72, 0.45, 0.85);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+scene.add(new THREE.HemisphereLight(0x88b0ff, 0x261a38, 0.58));
+const keyLight = new THREE.DirectionalLight(0xd8e4ff, 0.85);
+keyLight.position.set(-18, 28, 22);
+if (!IS_MOBILE) {
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 5;
+  keyLight.shadow.camera.far = 75;
+  keyLight.shadow.camera.left = -24;
+  keyLight.shadow.camera.right = 24;
+  keyLight.shadow.camera.top = 24;
+  keyLight.shadow.camera.bottom = -4;
+  keyLight.shadow.bias = -0.0008;
+}
+scene.add(keyLight);
+
+const ballGlow = new THREE.PointLight(0xffe1a0, 14, 28, 1.8);
+scene.add(ballGlow);
+
+// Soft glowing dot sprite shared by stars, bokeh, sparks & glitter
+const dot = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.35, 'rgba(255,255,255,.82)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+
+// ---------- Starfield & city glow bokeh ----------
+{
+  const n = 750, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, e = 0.08 + Math.random() * 1.35, r = 140;
+    pos.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r + 4, Math.sin(a) * Math.cos(e) * r], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({
+    size: 1.05, map: dot, transparent: true, depthWrite: false, fog: false, color: 0xe6ecff
+  })));
+}
+
+// Soft floating bokeh lights around Times Square
+{
+  const n = 90, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  const palette = [[1.2, 0.92, 0.45], [0.45, 0.78, 1.3], [1.25, 0.42, 0.65], [1.0, 0.7, 0.35]];
+  for (let i = 0; i < n; i++) {
+    const side = Math.random() < 0.5 ? -1 : 1;
+    pos.set([side * rnd(5, 24), rnd(0.5, 13), rnd(-14, 2)], i * 3);
+    col.set(palette[i % palette.length], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({
+    size: 0.75, map: dot, vertexColors: true, transparent: true, opacity: 0.42,
+    depthWrite: false, blending: THREE.AdditiveBlending
+  })));
+}
+
+// ---------- Broadway Street, Sidewalks, Crosswalks & Wet City Glow ----------
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(160, 180),
+  new THREE.MeshStandardMaterial({ color: 0x121626, roughness: 0.42, metalness: 0.35 })
+);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+
+// Textured wet Broadway asphalt strip catching glowing city reflections
+const asphaltBump = (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#707070'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 650; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256, v = 60 + Math.floor(Math.random() * 110);
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.fillRect(x, y, 2 + Math.random() * 5, 2 + Math.random() * 4);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 14);
+  return t;
+})();
+const road = new THREE.Mesh(
+  new THREE.PlaneGeometry(12.2, 60),
+  new THREE.MeshStandardMaterial({ color: 0x15192a, roughness: 0.24, metalness: 0.56, bumpMap: asphaltBump, bumpScale: 0.035 })
+);
+road.receiveShadow = true;
+road.rotation.x = -Math.PI / 2;
+road.position.set(0, 0.015, 6);
+scene.add(road);
+
+// Subtle granite curb edges & classic Times Square NYE crowd barricades along both sidewalks
+const curbMat = new THREE.MeshStandardMaterial({ color: 0x4b5369, roughness: 0.8 });
+const railMat = new THREE.MeshStandardMaterial({ color: 0x8e9bb5, metalness: 0.72, roughness: 0.35 });
+for (const side of [-1, 1]) {
+  const curb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 56), curbMat);
+  curb.position.set(side * 6.08, 0.1, 6);
+  scene.add(curb);
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 34), railMat);
+  rail.position.set(side * 5.95, 0.62, 6);
+  scene.add(rail);
+  for (let rz = -10; rz <= 22; rz += 3.2) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.62, 0.05), railMat);
+    post.position.set(side * 5.95, 0.31, rz);
+    scene.add(post);
+  }
+}
+
+// Subtle double-yellow center divider & white crosswalk stripes (clean height offset, zero z-fighting)
+const yellowLineMat = new THREE.MeshBasicMaterial({ color: 0xe6b83e });
+for (const dx of [-0.16, 0.16]) {
+  const lane = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 44), yellowLineMat);
+  lane.rotation.x = -Math.PI / 2;
+  lane.position.set(dx, 0.03, 12);
+  scene.add(lane);
+}
+const stripeMat = new THREE.MeshBasicMaterial({ color: 0xd9e0f2 });
+for (const cz of [4.2, 13.5]) {
+  for (let x = -5.2; x <= 5.2; x += 1.3) {
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 2.0), stripeMat);
+    st.rotation.x = -Math.PI / 2;
+    st.position.set(x, 0.032, cz);
+    scene.add(st);
+  }
+}
+
+// Raised flanking sidewalks along the street canyon
+const walkMat = new THREE.MeshStandardMaterial({ color: 0x262b40, roughness: 0.78, metalness: 0.12 });
+for (const side of [-1, 1]) {
+  const walk = new THREE.Mesh(new THREE.BoxGeometry(10, 0.18, 56), walkMat);
+  walk.position.set(side * 11.1, 0.09, 6);
+  scene.add(walk);
+  // Subtle colored ambient light spilling down from each canyon wall
+  const spill = new THREE.PointLight(side < 0 ? 0xff4fa3 : 0x38bdf8, 8, 18, 2);
+  spill.position.set(side * 6.5, 4.5, 6);
+  scene.add(spill);
+}
+
+// Warm streetlamps lining both sides of Broadway
+const poleDarkMat = new THREE.MeshStandardMaterial({ color: 0x20273f, metalness: 0.65, roughness: 0.35 });
+const lampBulbMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.65, 1.05), toneMapped: false });
+for (const z of [2, 8.5, 15]) {
+  for (const side of [-1, 1]) {
+    const lp = new THREE.Group();
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.2, 6), poleDarkMat);
+    post.position.y = 2.1;
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), lampBulbMat);
+    bulb.position.set(-side * 0.45, 4.2, 0);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.06, 0.06), poleDarkMat);
+    arm.position.set(-side * 0.25, 4.2, 0);
+    lp.add(post, arm, bulb);
+    lp.position.set(side * 6.3, 0.18, z);
+    scene.add(lp);
+  }
+}
+
+// Procedural blank vibrant LED panel texture (glowing color wash, zero text/glitch)
+function makeLedTexture(c1, c2) {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 128, 128);
+  grad.addColorStop(0, c1); grad.addColorStop(1, c2);
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+  // Subtle LED dot-grid sheen
+  g.fillStyle = 'rgba(255,255,255,0.08)';
+  for (let y = 0; y < 128; y += 8) g.fillRect(0, y, 128, 2);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Clean flush-mounted LED board cabinet (dark bezel + vibrant face offset to eliminate z-fighting)
+const bezelMat = new THREE.MeshStandardMaterial({ color: 0x0b0f1f, roughness: 0.6, metalness: 0.4 });
+function addLedBoard(parent, w, h, c1, c2, x, y, z, rotY = 0) {
+  const grp = new THREE.Group();
+  const bezel = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, h + 0.18, 0.18), bezelMat);
+  const face = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({ map: makeLedTexture(c1, c2), toneMapped: false, color: new THREE.Color(1.05, 1.05, 1.05) })
+  );
+  face.position.z = 0.11; // strictly proud of the bezel
+  grp.add(bezel, face);
+  grp.position.set(x, y, z);
+  grp.rotation.y = rotY;
+  parent.add(grp);
+}
+
+// Procedural window texture for skyscrapers
+function makeWindowTexture(rows, cols, hueSet) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0f1630'; g.fillRect(0, 0, 256, 512);
+  const cw = 256 / cols, ch = 512 / rows;
+  for (let r = 0; r < rows; r++) {
+    for (let k = 0; k < cols; k++) {
+      if (Math.random() < 0.42) continue;
+      g.fillStyle = hueSet[(Math.random() * hueSet.length) | 0];
+      g.fillRect(k * cw + cw * 0.2, r * ch + ch * 0.22, cw * 0.6, ch * 0.56);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// ---------- Times Square Canyon Skyline & Flanking Glowing LED Walls ----------
+const winWarm = makeWindowTexture(28, 8, ['#ffe4ad', '#ffd27f', '#fff1d4', '#9acbff']);
+const winCool = makeWindowTexture(32, 10, ['#b6daff', '#ffe6b8', '#d2e8ff', '#ffd69a']);
+const skyline = new THREE.Group();
+const beaconMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 0.35, 0.3), toneMapped: false });
+const trimMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.15, 0.65), toneMapped: false });
+const beacons = [];
+
+// Background Manhattan skyline framing One Times Square (lower center for wide open fireworks sky)
+const towers = [
+  [-17.5, -14, 5.4, 15.5], [-11.8, -17, 4.8, 17.5], [-6.8, -20, 4.6, 13.0],
+  [6.8, -20, 4.8, 13.5], [11.8, -17, 5.0, 18.0], [17.6, -14, 5.4, 16.0],
+  [-24, -22, 6, 20.5], [24, -22, 6, 21.0], [-14.5, -27, 7, 19.0], [14.5, -27, 7, 19.5],
+  [-4.5, -29, 6.5, 14.0], [4.5, -29, 6.5, 13.5]
+];
+towers.forEach(([x, z, w, h], i) => {
+  const tex = i % 2 ? winWarm : winCool;
+  const mat = new THREE.MeshStandardMaterial({
+    map: tex, emissive: new THREE.Color(0x22305c), emissiveMap: tex,
+    emissiveIntensity: 0.78, roughness: 0.65, metalness: 0.25
+  });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 4.2), mat);
+  b.position.set(x, h / 2, z);
+  skyline.add(b);
+  const cap = new THREE.Mesh(
+    new THREE.BoxGeometry(w * 0.68, 0.9, 3),
+    new THREE.MeshStandardMaterial({ color: 0x162042, roughness: 0.75, metalness: 0.35 })
+  );
+  cap.position.set(x, h + 0.45, z);
+  skyline.add(cap);
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.08, 3.08), trimMat);
+  edge.position.set(x, h + 0.92, z);
+  skyline.add(edge);
+  if (i % 3 === 1) {
+    const ant = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.04, 0.06, 2.2, 6),
+      new THREE.MeshStandardMaterial({ color: 0x8d9ec4, metalness: 0.7, roughness: 0.3 })
+    );
+    ant.position.set(x, h + 2.0, z);
+    skyline.add(ant);
+    const dotMesh = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), beaconMat);
+    dotMesh.position.set(x, h + 3.1, z);
+    skyline.add(dotMesh);
+    beacons.push(dotMesh);
+  }
+});
+
+// Street canyon buildings flanking Broadway (left & right) with clean vibrant blank LED boards
+const canyonColors = [
+  ['#ff2e88', '#7928ca'], ['#00c6ff', '#0072ff'], ['#ff9a00', '#ff3d00'],
+  ['#00e5a8', '#0284c7'], ['#f43f5e', '#f59e0b'], ['#6366f1', '#ec4899'],
+  ['#22d3ee', '#3b82f6'], ['#fbbf24', '#fb7185']
+];
+const canyonSlots = [
+  { z: 12.5, w: 6.4, h: 15, boards: [[4.4, 2.4, 2.9], [4.0, 2.1, 6.2]] },
+  { z: 5.0,  w: 6.8, h: 18, boards: [[4.8, 2.5, 3.1], [4.2, 2.2, 6.8], [3.6, 2.0, 10.2]] },
+  { z: -2.8, w: 6.4, h: 17, boards: [[4.6, 2.6, 3.2], [4.0, 2.3, 7.0]] }
+];
+canyonSlots.forEach((slot, si) => {
+  for (const side of [-1, 1]) {
+    const tex = (si + (side > 0 ? 1 : 0)) % 2 ? winWarm : winCool;
+    const bMat = new THREE.MeshStandardMaterial({
+      map: tex, emissive: new THREE.Color(0x212f58), emissiveMap: tex,
+      emissiveIntensity: 0.72, roughness: 0.62, metalness: 0.25
+    });
+    const bw = 6.2;
+    const bx = side * (8.4 + bw / 2); // inner face sits cleanly at x = ±8.4
+    const bldg = new THREE.Mesh(new THREE.BoxGeometry(bw, slot.h, slot.w), bMat);
+    bldg.position.set(bx, slot.h / 2, slot.z);
+    bldg.castShadow = bldg.receiveShadow = true;
+    skyline.add(bldg);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.14, 0.12, slot.w + 0.14), trimMat);
+    roof.position.set(bx, slot.h + 0.06, slot.z);
+    skyline.add(roof);
+    // Detailed mullioned storefront bay + dark awning (replaces blown-out white glowing slab)
+    const storeTex = (() => {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 48;
+      const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 0, 48);
+      if (side < 0) { grad.addColorStop(0, '#4a2f15'); grad.addColorStop(1, '#d99e4d'); }
+      else { grad.addColorStop(0, '#162d4d'); grad.addColorStop(1, '#5ca8e6'); }
+      g.fillStyle = grad; g.fillRect(0, 0, 128, 48);
+      g.fillStyle = 'rgba(10,14,28,0.88)';
+      for (let mx = 0; mx <= 128; mx += 22) g.fillRect(mx, 0, 4, 48);
+      g.fillRect(0, 22, 128, 3);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    })();
+    const storeMat = new THREE.MeshStandardMaterial({
+      map: storeTex, emissiveMap: storeTex, emissive: side < 0 ? 0xffbb66 : 0x7ac7ff, emissiveIntensity: 0.52, roughness: 0.25
+    });
+    const store = new THREE.Mesh(new THREE.PlaneGeometry(slot.w * 0.88, 1.05), storeMat);
+    store.position.set(side * 8.32, 0.8, slot.z);
+    store.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+    skyline.add(store);
+    const awning = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.08, slot.w * 0.92), bezelMat);
+    awning.position.set(side * 8.12, 1.38, slot.z);
+    skyline.add(awning);
+    // Mount blank vibrant LED boards cleanly on the inward canyon face
+    slot.boards.forEach(([lw, lh, ly], bi) => {
+      const [c1, c2] = canyonColors[(si * 3 + bi + (side > 0 ? 4 : 0)) % canyonColors.length];
+      addLedBoard(skyline, lw, lh, c1, c2, side * 8.28, ly, slot.z, side < 0 ? Math.PI / 2 : -Math.PI / 2);
+    });
+  }
+});
+scene.add(skyline);
+
+// ---------- Classic Yellow NYC Cabs cruising on Broadway ----------
+const cabBodyMat = new THREE.MeshStandardMaterial({ color: 0xf5c428, roughness: 0.35, metalness: 0.25 });
+const cabGlassMat = new THREE.MeshStandardMaterial({ color: 0x162238, roughness: 0.2, metalness: 0.6 });
+const headLightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.0, 1.5), toneMapped: false });
+const tailLightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 0.25, 0.2), toneMapped: false });
+const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111520, roughness: 0.9 });
+const headPoolMat = new THREE.MeshBasicMaterial({ color: 0xffe49e, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false });
+function makeCab(dir = 1) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.42, 2.3), cabBodyMat);
+  base.position.y = 0.34; base.castShadow = true;
+  const top = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.34, 1.2), cabGlassMat);
+  top.position.set(0, 0.7, -0.1); top.castShadow = true;
+  const sign = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.16), lampBulbMat);
+  sign.position.set(0, 0.92, -0.05);
+  g.add(base, top, sign);
+  // 4 dark wheels grounding the cab cleanly on Broadway
+  for (const wx of [-0.56, 0.56]) {
+    for (const wz of [-0.72, 0.72]) {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.14, 8), wheelMat);
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(wx, 0.18, wz);
+      g.add(wheel);
+    }
+  }
+  for (const dx of [-0.36, 0.36]) {
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.08), headLightMat);
+    hl.position.set(dx, 0.36, 1.15);
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.08), tailLightMat);
+    tl.position.set(dx, 0.36, -1.15);
+    g.add(hl, tl);
+  }
+  // Soft warm headlight glow pool on the asphalt ahead
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.6), headPoolMat);
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.set(0, 0.03, 2.45);
+  g.add(pool);
+  if (dir < 0) g.rotation.y = Math.PI;
+  return g;
+}
+const cabs = [
+  { mesh: makeCab(-1), x: 2.0, z: 14, speed: 1.5, dir: -1 },
+  { mesh: makeCab(-1), x: 2.2, z: 3,  speed: 1.2, dir: -1 },
+  { mesh: makeCab(1),  x: -2.1, z: 7, speed: 1.35, dir: 1 },
+  { mesh: makeCab(1),  x: -2.0, z: 18, speed: 1.1, dir: 1 }
+];
+cabs.forEach((c) => { c.mesh.position.set(c.x, 0.02, c.z); scene.add(c.mesh); });
+
+// ---------- Cheering Times Square Crowd (torso, legs, waving arms/hands, head & hair/beanies) ----------
+const CROWD_N = REDUCED ? 70 : IS_MOBILE ? 105 : 155;
+const torsoMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.32, 0.44, 0.2), new THREE.MeshStandardMaterial({ roughness: 0.88 }), CROWD_N);
+const legMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.42, 0.12), new THREE.MeshStandardMaterial({ color: 0x1c2336, roughness: 0.92 }), CROWD_N * 2);
+const armMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.085, 0.36, 0.085), new THREE.MeshStandardMaterial({ roughness: 0.86 }), CROWD_N * 2);
+const handMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.052, 5, 4), new THREE.MeshStandardMaterial({ roughness: 0.8 }), CROWD_N * 2);
+const headMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 7, 6), new THREE.MeshStandardMaterial({ roughness: 0.82 }), CROWD_N);
+const hairMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.138, 7, 5, 0, Math.PI * 2, 0, Math.PI * 0.58), new THREE.MeshStandardMaterial({ roughness: 0.9 }), CROWD_N);
+
+const coatPalette = [0xc93b4b, 0x2b59c3, 0x1e847f, 0xd9a036, 0x6b3fa0, 0x364156, 0xe8e8f0, 0xe86a33].map((c) => new THREE.Color(c));
+const skinPalette = [0xf2ccb0, 0xe0ac88, 0xc6865e, 0x8d5524, 0xf5d7be].map((c) => new THREE.Color(c));
+const hairPalette = [0x1b1512, 0x3c281c, 0x6a4326, 0xb88f4c, 0x8c2f39, 0x2a4d69].map((c) => new THREE.Color(c));
+const crowdData = [];
+for (let i = 0; i < CROWD_N; i++) {
+  let x, z, baseY = 0.18, yaw = 0;
+  if (i < CROWD_N * 0.72) {
+    const side = i % 2 === 0 ? -1 : 1;
+    x = side * rnd(6.18, 8.1);
+    z = rnd(-2.5, 17.5);
+    yaw = side < 0 ? Math.PI * 0.35 : -Math.PI * 0.35; // facing One Times Square
+  } else {
+    x = rnd(-5.6, 5.6);
+    z = rnd(14.8, 20.5);
+    baseY = 0.02;
+    yaw = Math.PI + rnd(-0.28, 0.28);
+  }
+  const s = rnd(0.86, 1.14);
+  const coat = coatPalette[i % coatPalette.length];
+  const skin = skinPalette[i % skinPalette.length];
+  crowdData.push({ x, z, baseY, s, yaw, phase: rnd(0, Math.PI * 2), speed: rnd(2.4, 4.4), cheerer: i % 3 !== 0 });
+  torsoMesh.setColorAt(i, coat);
+  armMesh.setColorAt(i * 2, coat);
+  armMesh.setColorAt(i * 2 + 1, coat);
+  handMesh.setColorAt(i * 2, skin);
+  handMesh.setColorAt(i * 2 + 1, skin);
+  headMesh.setColorAt(i, skin);
+  hairMesh.setColorAt(i, hairPalette[(i * 3) % hairPalette.length]);
+}
+for (const m of [torsoMesh, armMesh, handMesh, headMesh, hairMesh]) m.instanceColor.needsUpdate = true;
+scene.add(torsoMesh, legMesh, armMesh, handMesh, headMesh, hairMesh);
+
+// ---------- Realistic Orange Sky Lanterns rising above Times Square ----------
+const lanternTex = (() => {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 128;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 128);
+  grad.addColorStop(0.0, '#7d2204');
+  grad.addColorStop(0.32, '#c84a0b');
+  grad.addColorStop(0.68, '#f07c19');
+  grad.addColorStop(0.9, '#ffc252');
+  grad.addColorStop(1.0, '#fff2b2');
+  g.fillStyle = grad; g.fillRect(0, 0, 64, 128);
+  g.fillStyle = 'rgba(90, 25, 0, 0.22)';
+  for (const ry of [28, 56, 84, 108]) g.fillRect(0, ry, 64, 3);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const lanternProfile = [
+  new THREE.Vector2(0.09, -0.22),
+  new THREE.Vector2(0.14, -0.14),
+  new THREE.Vector2(0.19, 0.04),
+  new THREE.Vector2(0.18, 0.16),
+  new THREE.Vector2(0.13, 0.24),
+  new THREE.Vector2(0.04, 0.26)
+];
+const lanternGeo = new THREE.LatheGeometry(lanternProfile, 12);
+const lanternMat = new THREE.MeshBasicMaterial({ map: lanternTex, side: THREE.DoubleSide, transparent: true, opacity: 0.94 });
+const flameGeo = new THREE.SphereGeometry(0.055, 6, 6);
+const flameMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.25, 0.45), toneMapped: false });
+const rimMat = new THREE.MeshBasicMaterial({ color: 0x3b1808 });
+
+const LANTERN_N = REDUCED ? 6 : IS_MOBILE ? 14 : 22;
+const lanterns = [];
+for (let i = 0; i < LANTERN_N; i++) {
+  const l = new THREE.Group();
+  const body = new THREE.Mesh(lanternGeo, lanternMat);
+  const flame = new THREE.Mesh(flameGeo, flameMat);
+  flame.position.y = -0.16;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.012, 4, 10), rimMat);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = -0.22;
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: dot, color: new THREE.Color(1.25, 0.52, 0.14), blending: THREE.AdditiveBlending, transparent: true, opacity: 0.28, depthWrite: false
+  }));
+  halo.scale.setScalar(1.0);
+  halo.position.y = -0.08;
+  l.add(body, flame, ring, halo);
+  l.scale.setScalar(rnd(0.85, 1.25));
+  l.position.set(rnd(-11, 11), rnd(8.5, 25), rnd(-24, -4));
+  scene.add(l);
+  lanterns.push({ mesh: l, flame, halo, speed: rnd(0.42, 0.88), sway: rnd(0.28, 0.65), phase: rnd(0, Math.PI * 2), baseX: l.position.x });
+}
+
+const crowdDummy = new THREE.Object3D();
+function updateStreetLife(t, dt) {
+  // Cabs glide gently along Broadway
+  for (const c of cabs) {
+    c.z += c.dir * c.speed * dt;
+    if (c.dir > 0 && c.z > 24) c.z = -1;
+    if (c.dir < 0 && c.z < -1) c.z = 24;
+    c.mesh.position.set(c.x, 0.02, c.z);
+  }
+  // Floating orange sky lanterns rising above the Times Square canyon
+  const lBoost = midnightAt !== null ? 1.45 : 0.72;
+  for (const l of lanterns) {
+    l.mesh.position.y += l.speed * lBoost * dt;
+    l.mesh.position.x = l.baseX + Math.sin(t * 0.6 + l.phase) * l.sway;
+    l.mesh.rotation.z = Math.sin(t * 0.8 + l.phase) * 0.08;
+    const flick = 0.86 + 0.14 * Math.sin(t * 9.5 + l.phase * 3);
+    l.flame.scale.setScalar(flick);
+    l.halo.material.opacity = 0.22 + 0.09 * flick;
+    if (l.mesh.position.y > 29) {
+      l.mesh.position.y = 8.0;
+      l.baseX = rnd(-11, 11);
+    }
+  }
+  // Stylized people: legs planted, torso/head/hair bounce, arms & hands wave up cheering at midnight!
+  const isParty = midnightAt !== null;
+  const excited = isParty ? 0.2 : 0.03;
+  for (let i = 0; i < CROWD_N; i++) {
+    const p = crowdData[i], s = p.s;
+    const bounce = Math.abs(Math.sin(t * p.speed + p.phase)) * excited;
+    const cosY = Math.cos(p.yaw), sinY = Math.sin(p.yaw);
+    const hipY = p.baseY + 0.42 * s + bounce;
+
+    // Torso
+    crowdDummy.position.set(p.x, hipY + 0.22 * s, p.z);
+    crowdDummy.rotation.set(0, p.yaw, Math.sin(t * 2 + p.phase) * 0.035);
+    crowdDummy.scale.setScalar(s);
+    crowdDummy.updateMatrix();
+    torsoMesh.setMatrixAt(i, crowdDummy.matrix);
+
+    // Head
+    crowdDummy.position.set(p.x, hipY + 0.56 * s, p.z);
+    crowdDummy.rotation.set(0, p.yaw, 0);
+    crowdDummy.updateMatrix();
+    headMesh.setMatrixAt(i, crowdDummy.matrix);
+
+    // Hair / cozy beanie cap right on top of the head
+    crowdDummy.position.set(p.x, hipY + 0.58 * s, p.z);
+    crowdDummy.rotation.set(-0.18, p.yaw, 0);
+    crowdDummy.updateMatrix();
+    hairMesh.setMatrixAt(i, crowdDummy.matrix);
+
+    // Left & right legs + arms/hands
+    for (let side = 0; side < 2; side++) {
+      const sign = side === 0 ? -1 : 1;
+      const lx = sign * 0.08 * s;
+      crowdDummy.position.set(p.x + lx * cosY, p.baseY + 0.21 * s + bounce * 0.45, p.z - lx * sinY);
+      crowdDummy.rotation.set(0, p.yaw, 0);
+      crowdDummy.scale.setScalar(s);
+      crowdDummy.updateMatrix();
+      legMesh.setMatrixAt(i * 2 + side, crowdDummy.matrix);
+
+      // Arms lift & wave joyfully after midnight (or lightly sway beforehand)
+      const raise = isParty && p.cheerer ? 2.55 + Math.sin(t * 5.2 + p.phase + side) * 0.35 : 0.22 + Math.sin(t * 2 + p.phase + side) * 0.1;
+      const ax = sign * 0.21 * s;
+      const ay = hipY + 0.38 * s + (isParty && p.cheerer ? 0.14 * s : -0.14 * s);
+      crowdDummy.position.set(p.x + ax * cosY, ay, p.z - ax * sinY);
+      crowdDummy.rotation.set(0, p.yaw, sign * raise);
+      crowdDummy.updateMatrix();
+      armMesh.setMatrixAt(i * 2 + side, crowdDummy.matrix);
+
+      // Visible hand sphere at end of each arm
+      const hy = ay + (isParty && p.cheerer ? 0.18 * s : -0.18 * s);
+      crowdDummy.position.set(p.x + (ax + sign * Math.sin(raise) * 0.1) * cosY, hy, p.z - (ax + sign * Math.sin(raise) * 0.1) * sinY);
+      crowdDummy.rotation.set(0, 0, 0);
+      crowdDummy.updateMatrix();
+      handMesh.setMatrixAt(i * 2 + side, crowdDummy.matrix);
+    }
+  }
+  for (const m of [torsoMesh, legMesh, armMesh, handMesh, headMesh, hairMesh]) m.instanceMatrix.needsUpdate = true;
+}
+
+// ---------- One Times Square central tower, pole, crystal ball & 2027 sign ----------
+const centerTower = new THREE.Group();
+const towerBody = new THREE.Mesh(
+  new THREE.BoxGeometry(3.4, 5.4, 3.2),
+  new THREE.MeshStandardMaterial({ map: winWarm, emissive: 0x222c4f, emissiveMap: winWarm, emissiveIntensity: 0.78, roughness: 0.52, metalness: 0.25 })
+);
+towerBody.position.y = 2.7;
+centerTower.add(towerBody);
+
+// Sleek gold cornice & vertical edge trim on One Times Square (no glitching cards)
+for (const y of [1.8, 3.6, 5.38]) {
+  const band = new THREE.Mesh(new THREE.BoxGeometry(3.52, 0.1, 3.32), trimMat);
+  band.position.y = y;
+  centerTower.add(band);
+}
+
+// Spire base collar
+const collar = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.1, 1.6, 0.6, 16),
+  new THREE.MeshStandardMaterial({ color: 0x2c3456, metalness: 0.6, roughness: 0.35 })
+);
+collar.position.y = 5.7;
+centerTower.add(collar);
+
+// Flagpole where the Ball descends
+const POLE_BOTTOM = 6.3, POLE_TOP = 11.4;
+const pole = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.08, 0.11, POLE_TOP - POLE_BOTTOM + 0.8, 12),
+  new THREE.MeshStandardMaterial({ color: 0xbac6e8, metalness: 0.85, roughness: 0.25 })
+);
+pole.position.y = (POLE_BOTTOM + POLE_TOP) / 2;
+centerTower.add(pole);
+
+// Illuminated pole segments
+const rungGeo = new THREE.TorusGeometry(0.18, 0.03, 6, 16);
+const rungMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.15, 0.6), toneMapped: false });
+for (let i = 0; i < 6; i++) {
+  const rung = new THREE.Mesh(rungGeo, rungMat);
+  rung.rotation.x = Math.PI / 2;
+  rung.position.y = POLE_BOTTOM + (i / 5) * (POLE_TOP - POLE_BOTTOM);
+  centerTower.add(rung);
+}
+
+// Glowing "2027" marquee sign behind the pole base (lights up at midnight)
+const signCanvas = document.createElement('canvas'); signCanvas.width = 512; signCanvas.height = 192;
+const signCtx = signCanvas.getContext('2d');
+function drawYearSign(alpha = 1) {
+  signCtx.clearRect(0, 0, 512, 192);
+  signCtx.textAlign = 'center'; signCtx.textBaseline = 'middle';
+  signCtx.font = '700 148px "Cormorant Garamond", Georgia, serif';
+  signCtx.lineWidth = 8;
+  signCtx.strokeStyle = `rgba(255, 198, 86, ${alpha})`;
+  signCtx.strokeText('2027', 256, 98);
+  signCtx.fillStyle = `rgba(255, 246, 214, ${alpha})`;
+  signCtx.fillText('2027', 256, 98);
+}
+drawYearSign(1);
+const signTex = new THREE.CanvasTexture(signCanvas);
+signTex.colorSpace = THREE.SRGBColorSpace;
+const yearMat = new THREE.MeshBasicMaterial({
+  map: signTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, color: new THREE.Color(1.9, 1.45, 0.68)
+});
+const yearSign = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.1), yearMat);
+yearSign.position.set(0, 8.65, -0.5);
+centerTower.add(yearSign);
+
+// The iconic Crystal Times Square Ball
+const ball = new THREE.Group();
+const ballCoreMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.35, 1.15, 0.78), toneMapped: false });
+const ballCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.82, 2), ballCoreMat);
+const ballWire = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(0.85, 2),
+  new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.0, 1.5), wireframe: true, transparent: true, opacity: 0.75, toneMapped: false })
+);
+const ballHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: dot, color: new THREE.Color(1.6, 1.25, 0.65), blending: THREE.AdditiveBlending, transparent: true, opacity: 0.65, depthWrite: false
+}));
+ballHalo.scale.setScalar(3.6);
+ball.add(ballCore, ballWire, ballHalo);
+ball.position.y = POLE_TOP;
+centerTower.add(ball);
+
+scene.add(centerTower);
+
+// ---------- Web Audio: synthesized city ambience, countdown, fireworks & "Auld Lang Syne" ----------
+let ac = null, master = null, reverbSend = null, musicBus = null, NB = null, muted = false;
+const now = () => ac.currentTime;
+
+function noiseBuf(sec) {
+  const b = ac.createBuffer(1, Math.floor(ac.sampleRate * sec), ac.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return b;
+}
+
+function initAudio() {
+  if (ac) return;
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  ac.resume();
+  master = ac.createGain();
+  const comp = ac.createDynamicsCompressor();
+  master.connect(comp).connect(ac.destination);
+  NB = noiseBuf(1.4);
+
+  // Soft city hall reverb
+  const len = Math.floor(ac.sampleRate * 2.0);
+  const imp = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = imp.getChannelData(c);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+  }
+  const cv = ac.createConvolver(); cv.buffer = imp; cv.connect(master);
+  reverbSend = ac.createGain(); reverbSend.gain.value = 0.36; reverbSend.connect(cv);
+
+  musicBus = ac.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
+
+  // Distant midnight city hum
+  const src = ac.createBufferSource(); src.buffer = noiseBuf(4); src.loop = true;
+  const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 340;
+  const g = ac.createGain(); g.gain.value = 0.045;
+  src.connect(f).connect(g).connect(master); src.start();
+}
+
+function bell(freq, when = 0, dur = 2.4, vol = 0.14, dest = master) {
+  const t = ac.currentTime + Math.max(0, when);
+  [1, 2.76, 5.4].forEach((mult, i) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = freq * mult;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol / (1 + i * 1.6), t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur / (1 + i));
+    o.connect(g); g.connect(dest); g.connect(reverbSend);
+    o.start(t); o.stop(t + dur);
+  });
+}
+
+function nb(t, dur, type, freq, vol, dest = master, q = 1) {
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = NB; f.type = type; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+  s.connect(f).connect(g).connect(dest); s.start(t, Math.random() * 0.8, dur + 0.02);
+}
+
+function sweep(t, dur, f0, f1, vol, dest = master) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+  o.connect(g).connect(dest); o.start(t); o.stop(t + dur + 0.02);
+}
+
+function panner(x) {
+  const p = ac.createStereoPanner();
+  p.pan.value = Math.max(-1, Math.min(1, x / 22));
+  p.connect(master);
+  return p;
+}
+
+const tick = (step) => bell([1174, 1318, 1568][step] || 1318, 0, 0.48, 0.14);
+const confettiPop = () => {
+  const t = now();
+  sweep(t, 0.16, 720, 120, 0.45);
+  nb(t, 0.25, 'highpass', 1800, 0.34);
+  for (let i = 0; i < 16; i++) nb(t + Math.random() * 0.45, 0.04, 'highpass', 3200 + Math.random() * 2500, 0.09);
+};
+const midnightChime = () => {
+  [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => bell(f, i * 0.06, 3.6, 0.13));
+};
+const whistle = (dur, x) => sweep(now(), dur, 620, 2350, 0.032, panner(x));
+function boom(x, size = 1) {
+  const p = panner(x), t = now();
+  nb(t, 0.85, 'lowpass', 880, 0.48 * size, p);
+  sweep(t, 0.46, 92, 38, 0.48 * size, p);
+  for (let i = 0; i < 9; i++) nb(t + 0.12 + Math.random() * 0.9, 0.03, 'highpass', 3600, 0.09 * size, p);
+}
+
+// Public domain melody: "Auld Lang Syne" (chorus) in F major on warm chimes + gentle pad
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const AULD_NOTES = [
+  // "Should auld acquaintance be forgot..."
+  [65, 1], [69, 1.5], [67, 0.5], [65, 1], [69, 1],
+  [70, 1.5], [69, 0.5], [70, 1], [74, 1],
+  [72, 1.5], [69, 0.5], [69, 1], [65, 1],
+  [67, 1.5], [65, 0.5], [67, 1], [69, 1],
+  // "...for auld lang syne"
+  [65, 1.5], [62, 0.5], [62, 1], [60, 1],
+  [65, 3]
+];
+const AULD_CHORDS = [
+  [0, [53, 57, 60]], [4, [58, 62, 65]], [8, [53, 57, 60]], [12, [55, 58, 62]], [16, [48, 55, 60]], [20, [53, 57, 60]]
+];
+let auldPlayed = false;
+function playAuldLangSyne() {
+  if (!ac || auldPlayed) return;
+  auldPlayed = true;
+  musicBus.gain.setTargetAtTime(0.62, now(), 0.25);
+  const beatSec = 0.48;
+  let beat = 0;
+  for (const [midi, len] of AULD_NOTES) {
+    bell(mtof(midi), beat * beatSec, Math.max(1.2, len * beatSec * 1.4), 0.11, musicBus);
+    beat += len;
+  }
+  const t0 = now();
+  for (const [b, notes] of AULD_CHORDS) {
+    const start = t0 + b * beatSec, dur = 4 * beatSec;
+    for (const m of notes) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = mtof(m);
+      g.gain.setValueAtTime(0, start);
+      g.gain.linearRampToValueAtTime(0.028, start + 0.18);
+      g.gain.linearRampToValueAtTime(0, start + dur);
+      o.connect(g).connect(musicBus); o.start(start); o.stop(start + dur + 0.05);
+    }
+  }
+}
+
+document.addEventListener('visibilitychange', () => ac && (document.hidden ? ac.suspend() : ac.resume()));
+
+const ICON_ON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';
+const muteBtn = $('mute');
+muteBtn.innerHTML = ICON_ON;
+muteBtn.onclick = () => {
+  muted = !muted;
+  if (master) master.gain.setTargetAtTime(muted ? 0 : 1, ac.currentTime, 0.05);
+  muteBtn.innerHTML = muted ? ICON_OFF : ICON_ON;
+  muteBtn.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
+  muteBtn.setAttribute('aria-pressed', String(muted));
+};
+
+// ---------- Particle systems: additive sparks & glitter ----------
+class Particles {
+  constructor(max, size, gravity, drag) {
+    Object.assign(this, { max, gravity, drag, i: 0 });
+    this.pos = new Float32Array(max * 3); this.vel = new Float32Array(max * 3);
+    this.col = new Float32Array(max * 3); this.base = new Float32Array(max * 3);
+    this.life = new Float32Array(max); this.maxLife = new Float32Array(max).fill(1);
+    this.geo = new THREE.BufferGeometry();
+    this.geo.setAttribute('position', new THREE.BufferAttribute(this.pos, 3));
+    this.geo.setAttribute('color', new THREE.BufferAttribute(this.col, 3));
+    const pts = new THREE.Points(this.geo, new THREE.PointsMaterial({
+      size, map: dot, vertexColors: true, transparent: true,
+      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+    }));
+    pts.frustumCulled = false; scene.add(pts);
+  }
+  emit(x, y, z, vx, vy, vz, c, life) {
+    const n = this.i, k = n * 3; this.i = (n + 1) % this.max;
+    this.pos.set([x, y, z], k); this.vel.set([vx, vy, vz], k); this.base.set(c, k);
+    this.life[n] = this.maxLife[n] = life;
+  }
+  update(dt) {
+    const { pos, vel, col, base, life, maxLife } = this, d = Math.exp(-this.drag * dt);
+    for (let n = 0; n < this.max; n++) {
+      if (life[n] <= 0) continue;
+      const k = n * 3;
+      life[n] -= dt;
+      if (life[n] <= 0) { col[k] = col[k + 1] = col[k + 2] = 0; continue; }
+      vel[k] *= d; vel[k + 1] = vel[k + 1] * d + this.gravity * dt; vel[k + 2] *= d;
+      pos[k] += vel[k] * dt; pos[k + 1] += vel[k + 1] * dt; pos[k + 2] += vel[k + 2] * dt;
+      const f = life[n] / maxLife[n], s = f * f;
+      col[k] = base[k] * s; col[k + 1] = base[k + 1] * s; col[k + 2] = base[k + 2] * s;
+    }
+    this.geo.attributes.position.needsUpdate = this.geo.attributes.color.needsUpdate = true;
+  }
+  clear() { this.life.fill(0); this.col.fill(0); this.geo.attributes.color.needsUpdate = true; }
+}
+const sparks = new Particles(IS_MOBILE ? 2200 : 2800, 1.32, -4.0, 1.12);
+const glitter = new Particles(IS_MOBILE ? 700 : 1000, 0.32, -0.5, 1.4);
+
+// ---------- Tumbling 3D Confetti (Times Square gold, silver, red, white & blue) ----------
+const CONF_N = REDUCED ? 100 : IS_MOBILE ? 190 : 280;
+const confGeo = new THREE.PlaneGeometry(0.18, 0.09);
+const confMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false });
+const confetti = new THREE.InstancedMesh(confGeo, confMat, CONF_N);
+confetti.frustumCulled = false;
+scene.add(confetti);
+
+const confPalette = [0xf6cf6f, 0xffffff, 0xc9d8ff, 0xe84a5f, 0x4da3ff, 0xffe8a3].map((c) => new THREE.Color(c));
+const confData = Array.from({ length: CONF_N }, (_, i) => {
+  confetti.setColorAt(i, confPalette[i % confPalette.length]);
+  return { p: new V3(), v: new V3(), r: new V3(), rv: new V3(), life: 0 };
+});
+confetti.instanceColor.needsUpdate = true;
+const dummy = new THREE.Object3D();
+function burstConfetti(originY = 7.4) {
+  for (let i = 0; i < CONF_N; i++) {
+    const c = confData[i];
+    const side = i % 2 === 0 ? -1 : 1;
+    c.p.set(side * rnd(0.4, 2.2), originY + rnd(-0.4, 1.2), rnd(-1, 2));
+    c.v.set(side * rnd(1.5, 6.5) + rnd(-2, 2), rnd(4.5, 10.5), rnd(-2.5, 3.5));
+    c.r.set(rnd(0, 6.2), rnd(0, 6.2), rnd(0, 6.2));
+    c.rv.set(rnd(-7, 7), rnd(-7, 7), rnd(-7, 7));
+    c.life = rnd(4.2, 7.2);
+  }
+}
+function updateConfetti(dt, t) {
+  let dirty = false;
+  for (let i = 0; i < CONF_N; i++) {
+    const c = confData[i];
+    if (c.life <= 0) {
+      dummy.scale.setScalar(0);
+    } else {
+      c.life -= dt;
+      c.v.y = Math.max(c.v.y - 3.6 * dt, -2.2);
+      c.v.x *= Math.exp(-0.85 * dt);
+      c.v.z *= Math.exp(-0.85 * dt);
+      c.p.x += c.v.x * dt + Math.sin(t * 2.3 + i) * 0.45 * dt;
+      c.p.y += c.v.y * dt;
+      c.p.z += c.v.z * dt;
+      c.r.x += c.rv.x * dt; c.r.y += c.rv.y * dt; c.r.z += c.rv.z * dt;
+      dummy.position.copy(c.p);
+      dummy.rotation.set(c.r.x, c.r.y, c.r.z);
+      dummy.scale.setScalar(Math.min(1, c.life * 1.1));
+      dirty = true;
+    }
+    dummy.updateMatrix();
+    confetti.setMatrixAt(i, dummy.matrix);
+  }
+  if (dirty) confetti.instanceMatrix.needsUpdate = true;
+}
+
+// ---------- Fireworks ----------
+const FW_COLORS = [
+  [2.4, 1.8, 0.7],   // gold
+  [2.4, 0.55, 0.6],  // crimson
+  [0.7, 1.65, 2.5],  // electric blue
+  [2.3, 2.3, 2.4],   // silver white
+  [2.2, 0.85, 2.2]   // magenta
+];
+let rockets = [];
+// Fireworks launch right into the open sky window above the Times Square skyline
+function launch(big = false, behindWide = false) {
+  const spread = behindWide ? Math.min(18, 13 * Math.max(0.75, camera.aspect)) : Math.min(14, 10 * Math.max(0.75, camera.aspect));
+  const x = (Math.random() < 0.5 ? -1 : 1) * rnd(2.2, spread);
+  const z = rnd(-40, -30); // behind the skyline buildings, clearly framed in the open sky
+  const ty = rnd(19.5, 29.0); // high above the central tower tops
+  const vy = 28;
+  rockets.push({ x, y: 8, z, ty, vy, big, color: FW_COLORS[(Math.random() * FW_COLORS.length) | 0] });
+  whistle((ty - 8) / vy, x);
+}
+// Launch a firework rocket from the bottom straight up to where the user clicked/tapped
+function launchAtScreen(clientX, clientY) {
+  const ndc = new THREE.Vector2((clientX / innerWidth) * 2 - 1, -(clientY / innerHeight) * 2 + 1);
+  const ray = new THREE.Raycaster();
+  ray.setFromCamera(ndc, camera);
+  const targetZ = -31; // just behind the skyline so it's big, bright & unobstructed
+  const dir = ray.ray.direction;
+  if (Math.abs(dir.z) < 0.001) return;
+  const dist = (targetZ - ray.ray.origin.z) / dir.z;
+  const pt = ray.ray.origin.clone().addScaledVector(dir, dist);
+  const ty = Math.max(12, pt.y);
+  const vy = 30;
+  rockets.push({
+    x: pt.x, y: 2.0, z: targetZ, ty, vy, big: true,
+    color: FW_COLORS[(Math.random() * FW_COLORS.length) | 0]
+  });
+  if (ac) whistle(Math.max(0.18, (ty - 2.0) / vy), pt.x);
+}
+function burst(r) {
+  const scale = THREE.MathUtils.clamp(camera.aspect, 0.75, 1.35) * (r.big ? 1.55 : 1.25);
+  const n = quality < 2 ? 105 : innerWidth < 600 ? 165 : 230;
+  boom(r.x, r.big ? 1.25 : 0.95);
+  for (let i = 0; i < n; i++) {
+    const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+    const sp = rnd(9.5, 14.0) * scale, life = rnd(1.9, 2.8);
+    const c = i % 4 === 0 ? FW_COLORS[0] : r.color;
+    sparks.emit(r.x, r.y, r.z, s * Math.cos(a) * sp, u * sp, s * Math.sin(a) * sp, c, life);
+  }
+}
+function updateRockets(dt) {
+  rockets = rockets.filter((r) => {
+    r.y += r.vy * dt;
+    glitter.emit(r.x, r.y, r.z, rnd(-0.4, 0.4), -1.8, 0, [1.8, 1.3, 0.6], 0.45);
+    if (r.y < r.ty) return true;
+    burst(r);
+    return false;
+  });
+}
+
+// ---------- Sparkle Finale & Sharing (?from=Name&co=Company&tel=+1+555+123+4567&em=Email) ----------
+const NAME_RE = /^[\p{L}\p{M} .'’-]{1,30}$/u;
+const COMPANY_RE = /^[\p{L}\p{M}\p{N} .,&'’()\/-]{1,40}$/u;
+const PHONE_RE = /^\+\d{1,3}[\s-]?\d{2,5}(?:[\s-]?\d{2,5}){1,3}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Expected national digit lengths and spacing formatter per country code
+const CC_RULES = {
+  '+1':   { min: 10, max: 10, fmt: (d) => `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` },
+  '+91':  { min: 10, max: 10, fmt: (d) => `${d.slice(0, 5)} ${d.slice(5)}` },
+  '+44':  { min: 10, max: 10, fmt: (d) => `${d.slice(0, 4)} ${d.slice(4)}` },
+  '+61':  { min: 9,  max: 9,  fmt: (d) => `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` },
+  '+971': { min: 9,  max: 9,  fmt: (d) => `${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}` },
+  '+65':  { min: 8,  max: 8,  fmt: (d) => `${d.slice(0, 4)} ${d.slice(4)}` },
+  '+49':  { min: 10, max: 11, fmt: (d) => `${d.slice(0, 3)} ${d.slice(3, 7)} ${d.slice(7)}` },
+  '+33':  { min: 9,  max: 9,  fmt: (d) => `${d.slice(0, 1)} ${d.slice(1, 3)} ${d.slice(3, 5)} ${d.slice(5, 7)} ${d.slice(7)}` },
+  '+81':  { min: 10, max: 10, fmt: (d) => `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` },
+  '+52':  { min: 10, max: 10, fmt: (d) => `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` }
+};
+function formatPhone(cc, digits) {
+  const rule = CC_RULES[cc];
+  return rule ? `${cc} ${rule.fmt(digits)}` : `${cc} ${digits.replace(/(\d{3})(?=\d)/g, '$1 ')}`;
+}
+function splitPhone(full) {
+  const m = (full || '').match(/^(\+\d{1,3})\s*(.*)$/);
+  return m && CC_RULES[m[1]] ? { cc: m[1], local: m[2].replace(/\D/g, '') } : { cc: '+1', local: (full || '').replace(/\D/g, '') };
+}
+
+const qs = new URLSearchParams(location.search);
+const fromParam = (qs.get('from') || '').trim();
+const coParam = (qs.get('co') || '').trim();
+const telParam = (qs.get('tel') || '').trim();
+const emParam = (qs.get('em') || '').trim();
+
+const viewerName = NAME_RE.test(fromParam) ? fromParam : '';
+const viewerCo = COMPANY_RE.test(coParam) ? coParam : '';
+const viewerTel = PHONE_RE.test(telParam) ? (() => { const sp = splitPhone(telParam); return formatPhone(sp.cc, sp.local); })() : '';
+const viewerEm = EMAIL_RE.test(emParam) ? emParam : '';
+
+let who = viewerName, company = viewerCo, phone = viewerTel, email = viewerEm, senderMode = false;
+
+function syncSignature() {
+  const sig = $('sig'), coEl = sig.querySelector('.co'), contactEl = sig.querySelector('.contact');
+  coEl.textContent = company;
+  contactEl.innerHTML = '';
+  const parts = [];
+  if (email) {
+    const a = document.createElement('a');
+    a.href = 'mailto:' + email;
+    a.textContent = email;
+    parts.push(a);
+  }
+  if (phone) {
+    const a = document.createElement('a');
+    a.href = 'tel:' + phone.replace(/[^\d+]/g, '');
+    a.textContent = phone;
+    parts.push(a);
+  }
+  parts.forEach((node, i) => {
+    if (i > 0) {
+      const sep = document.createElement('span');
+      sep.className = 'sep';
+      sep.textContent = ', ';
+      contactEl.appendChild(sep);
+    }
+    contactEl.appendChild(node);
+  });
+  const hasAny = Boolean(company || phone || email);
+  show(sig, hasAny && (state === 'finale' || state === 'done' || state === 'preview'));
+}
+
+if (viewerName) {
+  const fromLabel = viewerCo ? `${viewerName} (${viewerCo})` : viewerName;
+  $('sentBy').textContent = `${fromLabel} sent you a midnight countdown`;
+  document.title = `Happy New Year 2027 from ${fromLabel}`;
+}
+$('cta').textContent = viewerName ? 'Send your own greeting' : 'Add your details & share';
+
+const LINE_DELAY = [0, 1.0, 1.9], FORM_TIME = 1.3;
+let fin = null, finaleAt = null;
+async function buildFinale(instantLines = 0) {
+  await document.fonts.load("600 100px 'Cormorant Garamond'").catch(() => {});
+  if (fin) { scene.remove(fin.points); fin.geo.dispose(); fin = null; }
+  const lines = [['Happy New Year', 148], ['2027', 165], [who ? `from ${who}` : 'from Your Name', 112]];
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+  [105, 260, 412].forEach((y, i) => {
+    const font = (s) => `600 ${s}px 'Cormorant Garamond', Georgia, serif`;
+    let size = lines[i][1]; g.font = font(size);
+    const w = g.measureText(lines[i][0]).width;
+    if (w > 950) { size *= 950 / w; g.font = font(size); }
+    g.fillText(lines[i][0], 512, y);
+  });
+  const d = g.getImageData(0, 0, 1024, 512).data, pts = [];
+  for (let y = 0; y < 512; y += 4) for (let x = 0; x < 1024; x += 4) if (d[(y * 1024 + x) * 4 + 3] > 128) pts.push([x, y]);
+
+  const depth = camFar.pos.z + 10, fov = THREE.MathUtils.degToRad(camera.fov / 2);
+  const visW = 2 * depth * Math.tan(fov) * camera.aspect;
+  const W = Math.min(visW * (camera.aspect < 1 ? 0.92 : 0.78), 20), H = W / 2;
+  const cy = camera.aspect < 1 ? 17.5 : 16.0;
+  const n = pts.length, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  fin = {
+    n, pos, col,
+    tx: new Float32Array(n), ty: new Float32Array(n), tz: new Float32Array(n),
+    sx: new Float32Array(n), sy: new Float32Array(n), sz: new Float32Array(n),
+    appear: new Float32Array(n), phase: new Float32Array(n), mul: new Float32Array(n),
+    t0: clock.elapsedTime, total: 0
+  };
+  pts.forEach(([x, y], i) => {
+    const line = y < 180 ? 0 : y < 340 ? 1 : 2;
+    fin.tx[i] = (x / 1024 - 0.5) * W;
+    fin.ty[i] = cy + (0.5 - y / 512) * H;
+    fin.tz[i] = -10 + rnd(-0.06, 0.06);
+    fin.sx[i] = rnd(-6, 6);
+    fin.sy[i] = cy - 3.5 + rnd(-3, 3);
+    fin.sz[i] = -14 + rnd(-3, 3);
+    fin.appear[i] = line < instantLines ? -99 : LINE_DELAY[line - instantLines] + (x / 1024) * 0.7;
+    fin.phase[i] = Math.random() * 6.3;
+    fin.mul[i] = line === 2 && !who ? 0.45 : 1;
+    fin.total = Math.max(fin.total, fin.appear[i] + FORM_TIME + 0.35);
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  fin.geo = geo;
+  fin.points = new THREE.Points(geo, new THREE.PointsMaterial({
+    size: W * 0.0135, map: dot, vertexColors: true, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+  }));
+  fin.points.frustumCulled = false;
+  scene.add(fin.points);
+}
+function updateFinale(t) {
+  if (!fin) return;
+  const { n, pos, col, tx, ty, tz, sx, sy, sz, appear, phase, mul } = fin;
+  for (let i = 0, k = 0; i < n; i++, k += 3) {
+    const e = (t - fin.t0 - appear[i]) / FORM_TIME;
+    if (e <= 0) { col[k] = col[k + 1] = col[k + 2] = 0; continue; }
+    const f = Math.min(e, 1), s = 1 - Math.pow(1 - f, 3);
+    pos[k] = sx[i] + (tx[i] - sx[i]) * s;
+    pos[k + 1] = sy[i] + (ty[i] - sy[i]) * s;
+    pos[k + 2] = sz[i] + (tz[i] - sz[i]) * s;
+    const b = (f < 1 ? 1.85 : 0.78 + 0.24 * Math.sin(t * 3 + phase[i])) * mul[i];
+    col[k] = 1.95 * b; col[k + 1] = 1.52 * b; col[k + 2] = 0.68 * b;
+  }
+  fin.geo.attributes.position.needsUpdate = fin.geo.attributes.color.needsUpdate = true;
+  if (state === 'finale' && t - fin.t0 > fin.total) {
+    state = 'done';
+    show(senderMode ? $('shareBar') : $('end'), true);
+    syncSignature();
+  }
+}
+function startFinale() {
+  state = 'finale';
+  finaleAt = clock.elapsedTime;
+  buildFinale(0);
+  syncSignature();
+}
+
+// Name, company, phone & email sharing handlers
+const nameInput = $('name'), coInput = $('company'), ccSelect = $('cc'), telInput = $('phone'), emInput = $('email'), errEl = $('err');
+function syncPhonePlaceholder() {
+  const rule = CC_RULES[ccSelect.value];
+  telInput.placeholder = rule ? rule.fmt('55512345678'.slice(0, rule.min)) : '555 123 4567';
+}
+ccSelect.onchange = syncPhonePlaceholder;
+syncPhonePlaceholder();
+
+function openSend() {
+  state = 'send'; show($('end'), false); show($('shareBar'), false); show($('sig'), false); show($('send'), true);
+  nameInput.value = senderMode ? who : '';
+  coInput.value = senderMode ? company : '';
+  const sp = splitPhone(senderMode ? phone : '');
+  ccSelect.value = sp.cc;
+  syncPhonePlaceholder();
+  telInput.value = sp.local;
+  emInput.value = senderMode ? email : '';
+  errEl.textContent = '';
+  setTimeout(() => nameInput.focus(), 250);
+}
+$('cta').onclick = $('edit').onclick = openSend;
+$('send').onsubmit = (e) => {
+  e.preventDefault();
+  const v = nameInput.value.trim().replace(/\s+/g, ' ');
+  const co = coInput.value.trim().replace(/\s+/g, ' ');
+  const digits = telInput.value.replace(/\D/g, '');
+  const cc = ccSelect.value;
+  const em = emInput.value.trim();
+
+  if (!v) { errEl.textContent = 'Please enter your name'; return; }
+  if (!NAME_RE.test(v)) { errEl.textContent = 'Name: letters only, up to 30 characters'; return; }
+  if (co && !COMPANY_RE.test(co)) { errEl.textContent = 'Company name has invalid characters'; return; }
+  if (digits) {
+    const rule = CC_RULES[cc] || { min: 7, max: 15 };
+    if (digits.length < rule.min || digits.length > rule.max) {
+      const need = rule.min === rule.max ? `${rule.min}` : `${rule.min}–${rule.max}`;
+      errEl.textContent = `Enter a valid ${need}-digit number for ${cc}`;
+      return;
+    }
+  }
+  if (em && !EMAIL_RE.test(em)) { errEl.textContent = 'Please enter a valid email address'; return; }
+
+  who = v; company = co; phone = digits ? formatPhone(cc, digits) : ''; email = em; senderMode = true;
+  nameInput.blur(); coInput.blur(); telInput.blur(); emInput.blur();
+  document.title = `Happy New Year 2027 from ${who}`;
+  show($('send'), false); state = 'preview'; show($('shareBar'), true);
+  syncSignature();
+  $('wa').href = `https://wa.me/?text=${encodeURIComponent(shareText() + ' ' + shareUrl())}`;
+  buildFinale(2);
+};
+
+const shareUrl = () => {
+  const u = new URL(location.href); u.search = u.hash = '';
+  u.searchParams.set('from', who);
+  if (company) u.searchParams.set('co', company);
+  if (phone) u.searchParams.set('tel', phone);
+  if (email) u.searchParams.set('em', email);
+  return u.toString();
+};
+const shareText = () => `Happy New Year 2027 from ${who}! ✨🎆 Watch the Times Square Ball Drop:`;
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg; show($('toast'), true);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => show($('toast'), false), 2600);
+}
+async function copyLink() {
+  try { await navigator.clipboard.writeText(shareUrl()); toast('Link copied. Paste it in a message'); }
+  catch { toast('Could not copy. Copy the address from the bar instead'); }
+}
+$('copy').onclick = copyLink;
+$('share').onclick = async () => {
+  if (!navigator.share) return copyLink();
+  try { await navigator.share({ title: 'Happy New Year 2027', text: shareText(), url: shareUrl() }); } catch { /* cancelled */ }
+};
+
+// ---------- Story timeline (2 user taps: Drop the Ball -> Launch Fireworks Finale) ----------
+const DROP_DUR = 3.0, AUTO_ADVANCE = 6.0;
+const clock = new THREE.Clock();
+let state = 'start', waitAt = 0, dropAt = null, midnightAt = null, nextBgFw = 0, queue = [];
+const hintAnchor = new V3(0, POLE_TOP, 0);
+const hintLabel = $('hint').querySelector('.label');
+
+const schedule = (sec, fn) => queue.push({ t: clock.elapsedTime + sec, fn });
+function runQueue(t) {
+  const due = [], rest = [];
+  for (const q of queue) (q.t <= t ? due : rest).push(q);
+  queue = rest; due.sort((a, b) => a.t - b.t).forEach((q) => q.fn());
+}
+
+function ask(text, aria, anchor, nextState) {
+  hintLabel.textContent = text;
+  $('hint').setAttribute('aria-label', aria);
+  hintAnchor.copy(anchor);
+  state = nextState;
+  waitAt = clock.elapsedTime;
+  show($('hint'), true);
+}
+
+function begin() {
+  initAudio();
+  bell(392, 0.05, 3.0, 0.11);
+  show($('start'), false); show(muteBtn, true);
+  schedule(0.8, () => ask('👆 Tap to drop', 'Tap to drop the ball', new V3(0, POLE_TOP, 0), 'await-drop'));
+}
+
+function startDrop() {
+  state = 'dropping';
+  dropAt = clock.elapsedTime;
+  show($('hint'), false);
+  const c = $('count'), b = c.querySelector('b');
+  show(c, true);
+  // 3 - 2 - 1 synced with the 3-second ball drop
+  [3, 2, 1].forEach((n, i) => {
+    schedule(i * 1.0, () => {
+      b.textContent = n;
+      c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+      tick(i);
+    });
+  });
+  schedule(DROP_DUR, hitMidnight);
+}
+
+function hitMidnight() {
+  state = 'midnight';
+  midnightAt = clock.elapsedTime;
+  show($('count'), false);
+  midnightChime();
+  confettiPop();
+  burstConfetti(POLE_BOTTOM + 1.0);
+  // Opening pair of fireworks behind the buildings
+  launch(true, false);
+  schedule(0.35, () => launch(false, false));
+  // Prompt Tap #2 for the grand fireworks finale behind the skyline
+  schedule(1.5, () => ask('🎆 Tap for fireworks', 'Tap to launch the fireworks finale', new V3(0, POLE_BOTTOM + 2.4, 0), 'await-fw'));
+}
+
+function startFireworksFinale() {
+  state = 'fireworks';
+  show($('hint'), false);
+  confettiPop();
+  playAuldLangSyne();
+  const shots = REDUCED ? 4 : 9;
+  for (let i = 0; i < shots; i++) {
+    schedule(i * 0.36 + Math.random() * 0.12, () => launch(i < 2 || i === shots - 1, true));
+  }
+  nextBgFw = clock.elapsedTime + 3.6;
+  schedule(2.6, startFinale);
+}
+
+function onTap(e) {
+  if (state === 'await-drop') startDrop();
+  else if (state === 'await-fw') startFireworksFinale();
+  else if ((state === 'finale' || state === 'done' || state === 'preview') && e && typeof e.clientX === 'number') {
+    launchAtScreen(e.clientX, e.clientY);
+  }
+}
+
+function reset() {
+  for (const id of ['end', 'send', 'shareBar', 'count', 'sig']) show($(id), false);
+  if (fin) { scene.remove(fin.points); fin.geo.dispose(); fin = null; }
+  queue = []; rockets = []; sparks.clear(); glitter.clear();
+  for (const c of confData) c.life = 0;
+  dropAt = midnightAt = finaleAt = null;
+  auldPlayed = false;
+  ball.position.y = POLE_TOP;
+  yearMat.opacity = 0;
+  ask('👆 Tap to drop', 'Tap to drop the ball', new V3(0, POLE_TOP, 0), 'await-drop');
+}
+
+$('start').onclick = begin;
+$('hint').onclick = onTap;
+$('again').onclick = $('again2').onclick = reset;
+renderer.domElement.addEventListener('pointerdown', onTap);
+
+// ---------- Per-frame updates ----------
+const camNear = { pos: new V3(0, 6.2, 23.5), look: new V3(0, 8.2, -2) };
+const camFar = { pos: new V3(0, 6.0, 29.0), look: new V3(0, 10.4, -2) };
+const look = new V3();
+const easeInOut = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+
+function updateBall(t, dt) {
+  let y = POLE_TOP;
+  if (dropAt !== null) {
+    const p = Math.min(1, (t - dropAt) / DROP_DUR);
+    y = POLE_TOP + (POLE_BOTTOM - POLE_TOP) * easeInOut(p);
+    if (p < 1 && Math.random() < 0.9) {
+      glitter.emit(rnd(-0.35, 0.35), y + 0.55, rnd(-0.35, 0.35), rnd(-0.6, 0.6), rnd(0.2, 1.4), rnd(-0.4, 0.4), [1.8, 1.4, 0.65], 0.65);
+    }
+  }
+  // Subtle pulse on skyscraper rooftop aviation beacons
+  const bp = 0.65 + 0.35 * Math.sin(t * 2.4);
+  beaconMat.color.setRGB(2.0 * bp, 0.35 * bp, 0.3 * bp);
+  ball.position.y = y;
+  ballWire.rotation.y = t * 0.45;
+  ballWire.rotation.x = t * 0.18;
+  ballGlow.position.set(0, y, 2.2);
+
+  const midElapsed = midnightAt === null ? -1 : t - midnightAt;
+  if (midElapsed >= 0) {
+    const flare = 1 + 1.1 * Math.exp(-midElapsed * 2.2);
+    const pulse = 1 + 0.14 * Math.sin(t * 4.5);
+    const finaleDim = finaleAt === null ? 1 : 0.72; // soften ball glare during finale so text stays crisp
+    ballCoreMat.color.setRGB(1.3 * flare * pulse * finaleDim, 1.1 * flare * pulse * finaleDim, 0.75 * flare * pulse * finaleDim);
+    ballHalo.scale.setScalar((3.4 + 2.4 * Math.exp(-midElapsed * 2.0)) * finaleDim);
+    // Fade the glowing "2027" neon sign out smoothly when the sparkle finale takes over (no duplicate 2027)
+    const targetOp = finaleAt === null ? 1 : 0.0;
+    yearMat.opacity += (targetOp - yearMat.opacity) * Math.min(1, dt * 4.5);
+  } else {
+    ballCoreMat.color.setRGB(1.35, 1.15, 0.78);
+    ballHalo.scale.setScalar(3.4 + 0.3 * Math.sin(t * 3));
+  }
+}
+
+function updateCamera(t) {
+  const pull = midnightAt === null ? 0 : easeInOut(Math.min(1, (t - midnightAt) / 2.2));
+  camera.position.lerpVectors(camNear.pos, camFar.pos, pull);
+  look.lerpVectors(camNear.look, camFar.look, pull);
+  if (!REDUCED) {
+    camera.position.x += Math.sin(t * 0.28) * (0.35 + pull * 0.55);
+    camera.position.y += Math.cos(t * 0.22) * 0.18;
+  }
+  camera.lookAt(look);
+}
+
+function placeHint() {
+  const waiting = state === 'await-drop' || state === 'await-fw';
+  $('hint').style.setProperty('--p', waiting ? Math.min(1, (clock.elapsedTime - waitAt) / AUTO_ADVANCE).toFixed(3) : 0);
+  const v = hintAnchor.clone().project(camera);
+  $('hint').style.left = ((v.x + 1) / 2) * innerWidth + 'px';
+  $('hint').style.top = ((1 - v.y) / 2) * innerHeight + 'px';
+}
+
+// Adaptive quality step-down for slower mobile GPUs
+let quality = 2, perfFrames = 0, perfSum = 0;
+function setQuality(q) {
+  quality = q;
+  const pr = q >= 2 ? Math.min(devicePixelRatio, 2) : 1;
+  renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight);
+  composer.setPixelRatio(pr); composer.setSize(innerWidth, innerHeight);
+}
+function watchPerf(raw) {
+  if (quality === 0 || raw > 0.25 || !['dropping', 'midnight', 'await-fw', 'fireworks', 'finale'].includes(state)) return;
+  perfSum += raw;
+  if (++perfFrames === 80) {
+    if (perfSum / 80 > 0.034) setQuality(quality - 1);
+    perfFrames = perfSum = 0;
+  }
+}
+
+renderer.setAnimationLoop(() => {
+  const raw = clock.getDelta(), dt = Math.min(raw, 0.05), t = clock.elapsedTime;
+  watchPerf(raw);
+  runQueue(t);
+  if ((state === 'await-drop' || state === 'await-fw') && t - waitAt > AUTO_ADVANCE) onTap();
+  // Keep soft celebratory fireworks going behind the buildings during the finale
+  if (!REDUCED && (state === 'finale' || state === 'done' || state === 'preview') && t >= nextBgFw) {
+    launch(false, true);
+    nextBgFw = t + rnd(1.8, 3.2);
+  }
+  updateBall(t, dt);
+  updateStreetLife(t, dt);
+  updateCamera(t);
+  updateConfetti(dt, t);
+  updateRockets(dt);
+  updateFinale(t);
+  sparks.update(dt);
+  glitter.update(dt);
+  placeHint();
+  composer.render();
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = getFov();
+  camera.updateProjectionMatrix();
+  const pr = Math.min(devicePixelRatio, innerWidth < 768 ? 1.5 : 1.75);
+  renderer.setPixelRatio(pr);
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setPixelRatio(pr);
+  composer.setSize(innerWidth, innerHeight);
+  resizeFx();
+});
+
+// ---------- Sparkle cursor trail overlay (runs only while sparkles are alive for zero idle lag) ----------
+const fxCanvas = $('fx'), fxCtx = fxCanvas.getContext('2d');
+let cursorSparks = [], fxRunning = false;
+function resizeFx() {
+  const dpr = Math.min(devicePixelRatio, 1.5);
+  fxCanvas.width = innerWidth * dpr;
+  fxCanvas.height = innerHeight * dpr;
+  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeFx();
+
+function drawStar(ctx, x, y, r, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, -r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.quadraticCurveTo(0, 0, 0, r);
+  ctx.quadraticCurveTo(0, 0, -r, 0);
+  ctx.quadraticCurveTo(0, 0, 0, -r);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function fxLoop() {
+  fxCtx.clearRect(0, 0, innerWidth, innerHeight);
+  for (let i = cursorSparks.length - 1; i >= 0; i--) {
+    const s = cursorSparks[i];
+    s.x += s.vx; s.y += s.vy; s.vy += 0.03; s.life -= 0.04;
+    if (s.life <= 0) { cursorSparks.splice(i, 1); continue; }
+    drawStar(fxCtx, s.x, s.y, s.size * s.life, s.hue, s.life);
+  }
+  if (cursorSparks.length > 0) requestAnimationFrame(fxLoop);
+  else fxRunning = false;
+}
+
+if (!REDUCED) {
+  let lastSpark = 0;
+  addEventListener('pointermove', (e) => {
+    const t = performance.now();
+    if (t - lastSpark < 28) return;
+    lastSpark = t;
+    cursorSparks.push({
+      x: e.clientX + rnd(-4, 4),
+      y: e.clientY + rnd(-4, 4),
+      vx: rnd(-0.5, 0.5),
+      vy: rnd(-0.8, 0.25),
+      size: rnd(2.4, 5.2),
+      life: 1,
+      hue: Math.random() < 0.7 ? '#ffe89c' : '#ffffff'
+    });
+    if (cursorSparks.length > 60) cursorSparks.splice(0, cursorSparks.length - 60);
+    if (!fxRunning) { fxRunning = true; requestAnimationFrame(fxLoop); }
+  }, { passive: true });
+}
+
+window.__ready = true;
+</script>
+</body>
+</html>

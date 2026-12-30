@@ -1,0 +1,9 @@
+{
+  "name": "new-year-ball-drop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8201",
+    "test": "node test.mjs"
+  }
+}
